@@ -1,0 +1,31 @@
+{
+  "name": "grinder-gateway-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "粉碎系统参数设置桌面版",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "mvn -f backend/pom.xml package -DskipTests",
+    "dist": "npm run build:frontend && npm run build:backend && electron-builder",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^34.3.3",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "cn.grinder.gateway",
+    "productName": "粉碎系统参数设置",
+    "directories": { "output": "release" },
+    "files": ["electron/**/*", "frontend/dist/**/*", "package.json"],
+    "extraResources": [{ "from": "backend/target/coding-gateway-1.0.0.jar", "to": "backend/coding-gateway.jar" }],
+    "win": { "target": "nsis", "signAndEditExecutable": false },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
